@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Router</title>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form id="login" class="login" hidden>
+    <h1><span class="logo">⇄</span> AI Router</h1>
+    <p>Enter the web UI password. If none is configured, it is printed in the web UI's console at startup.</p>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    <p id="login-error" class="bad" role="alert"></p>
+  </form>
+
+  <div id="app" hidden>
+    <header>
+      <div class="brand"><span class="logo">⇄</span> AI Router</div>
+      <nav id="tabs">
+        <button data-tab="dashboard" class="active">Dashboard</button>
+        <button data-tab="chat">Chat</button>
+        <button data-tab="terminal">SSH terminal</button>
+        <button data-tab="config">Configuration</button>
+      </nav>
+      <div class="header-right">
+        <span id="status" class="pill">connecting…</span>
+        <button id="logout" class="ghost">Sign out</button>
+      </div>
+    </header>
+
+    <div id="demo-banner" class="demo" hidden>Demo preview with simulated servers. No real router, models or SSH are connected.</div>
+    <div id="alerts" aria-live="assertive"></div>
+
+    <main>
+      <section id="tab-dashboard" class="tab">
+        <div id="stats" class="stats"></div>
+        <div id="flow-panel" class="panel">
+          <h2>Data flow</h2>
+          <div class="scroll"><svg id="flow" role="img" aria-label="Data flow from servers through the router to clients"></svg></div>
+        </div>
+        <div id="servers" class="grid"></div>
+        <div class="panel">
+          <h2>Recent routing decisions</h2>
+          <div class="scroll"><table><thead><tr><th>Time</th><th>Model</th><th>Sent to</th><th>Why</th></tr></thead><tbody id="decisions"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-chat" class="tab" hidden>
+        <div class="panel chat">
+          <div class="toolbar">
+            <label>Model <select id="chat-model"></select></label>
+            <label>Server <select id="chat-server"></select></label>
+            <button id="chat-clear" class="ghost">Clear</button>
+          </div>
+          <div id="messages" class="messages"></div>
+          <form id="chat-form" class="composer">
+            <textarea id="chat-input" rows="2" placeholder="Message the model (Enter to send, Shift+Enter for a new line)"></textarea>
+            <button id="chat-send" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="tab-terminal" class="tab" hidden>
+        <div class="panel">
+          <form id="ssh-form" class="toolbar">
+            <label>Host <select id="ssh-host"></select></label>
+            <label>User <input id="ssh-user" required maxlength="64" autocomplete="off"></label>
+            <label>Port <input id="ssh-port" type="number" value="22" min="1" max="65535"></label>
+            <button type="submit">Connect</button>
+            <button type="button" id="ssh-close" class="ghost">Disconnect</button>
+          </form>
+          <div id="terminal"></div>
+        </div>
+      </section>
+
+      <section id="tab-config" class="tab" hidden>
+        <div class="toolbar">
+          <button id="config-save">Save configuration</button>
+          <button id="config-reload" class="ghost">Discard changes</button>
+          <span id="config-status" role="status"></span>
+        </div>
+        <p class="muted">Servers, keys and routing apply within seconds. Changes to listen addresses or ports need a restart. Secrets are shown as placeholders and kept unless you overwrite them.</p>
+        <div id="config-form"></div>
+        <details class="panel">
+          <summary>Advanced: edit the raw JSON</summary>
+          <textarea id="config-raw" spellcheck="false" rows="28"></textarea>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="vendor/xterm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

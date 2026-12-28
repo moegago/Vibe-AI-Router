@@ -1,0 +1,150 @@
+{
+  "router": {
+    "listen": {
+      "host": "0.0.0.0",
+      "port": 8080
+    },
+    "auth": {
+      "key_prefix": "moeg-",
+      "key_hex_length": 128,
+      "api_keys": [
+        "moeg-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "moeg-a17c9086f0a68530476dec4c5080edac87ede835bae249427dd237cd835fbb353d4a8099f7fb347daeb1121514f871a82e5267c439ce2a707393ac957ba68537",
+        "moeg-4cc5cbb4c6b8c828273bc9f61376642d92bf3ffd44d09b40bb1796e5ff9b0c7bb5e2278ec188a0f3be2838c257e53c26221f19ab00a5eca968cc06991ac775bb",
+        "moeg-a8ea87546b4969bc76761cbce8575244e1ab53740ab5851fd27cf1c3feb0f1c0e179613c5c2d365e6bb30556f20e041ade7334fe2b3d67e8e9c5c0f7f1485af1",
+        "moeg-b00e3e51b76f7a962998291ae304cde038a2e599849f775ac1c0bdc425dfb5a7bf2acafcc65f3a0f71b6962a06d607e616b88b9bd286f58b029231ebb2781533",
+        "moeg-59332a65001aabeb2f74d7f6b76b65571b394e8b7cde8023163bb968c557a9768616e9594087af7b28d72204af2666baa87d74719f3689c9d231a3c934e83072",
+        "moeg-a9906c139050f796bc740b1d6fe4a87b67190127c08e9584b81792495f86ee0a5d2211c5b81ba039bac6188f2cc142652798d92e6e4575cec9c7db3d49300cc4",
+        "moeg-e5b1ecc532a07141a6a61e4448caf7a81d02c0f7e5f66600415bb981b9dfa2c1c0668efa0812a5b8786ac3f5c385510132330fab7fbe58bb0249f04f38ed2721",
+        "moeg-f51da97b5666dc9d3648a292d86982dfc4c44b2f8187213cea6a32c9f4415597208ce8dd54200ab35153c696233913e18f82faef095e6e9983eac06e084c9abf",
+        "moeg-f191820f55bf5ded7ce0107bd3d121a5ceea4f11028f2d1b377d5f016c930df76b7a3baf9d645200d58c3472bf203ee78ac9d4089135f9b7cca340065b6e12b",
+        "moeg-e00ef99722e0d7b953cdb369d6e40fcbb1be754c8670d4bbe7b4efb739f888cbf0edc897e6df34dbf521272054396fd9c09ba2feffd9ca5616bc55745c498f7a",
+        "moeg-e8f30e73a8510248e55dfa252c45e21664aeebe67cab73623fb2f0e139c888cfb50edc799a2fe96bf375b6b5b480a52c7e8e27209e49e05ca943a04c1a5923d1",
+        "moeg-1d33209e6d8769ac9a9781eadd09d897ae5ebf2afa67f75b62fa2c7a4266f03fb6eb675a4a620218f3dc2b8b9b17a14ce608bf79e4694c41d942d3d69f0f33af",
+        "moeg-e478f03689767f40b4e8fe3c3405ab183b1596c4ae6e1d5a1a00ad966e4fff9958785d3ee506f28a004df6c002f5b03070100b65fddba22d438b1f465b877f84"
+      ],
+      "allow_passthrough_keys": false
+    },
+    "routing": {
+      "strategy": "weighted_score",
+      "prefer_loaded_model": true,
+      "weights": {
+        "model_already_loaded": 0.4,
+        "load": 0.25,
+        "temperature": 0.2,
+        "pc_specs": 0.15
+      },
+      "thresholds": {
+        "max_gpu_temp_c": 85,
+        "max_cpu_temp_c": 90,
+        "max_load_percent": 95,
+        "telemetry_stale_seconds": 15
+      },
+      "streaming": {
+        "enabled": true,
+        "idle_timeout_seconds": 120
+      }
+    },
+    "backends": [
+      {
+        "id": "node-llama.cpp-1",
+        "name": "Bertil",
+        "protocol": "openai",
+        "base_url": "http://0.0.0.0:9931",
+        "internal_api_key": "",
+        "enabled": true,
+        "specs": {
+          "cpu_cores": 6,
+          "ram_gb": 32,
+          "gpu_name": "RTX 3060 ti",
+          "vram_gb": 8,
+          "compute_tier": 4
+        }
+      },
+      {
+        "id": "node-llama.cpp-2",
+        "name": "Billy",
+        "protocol": "openai",
+        "base_url": "http://192.168.50.203:11434",
+        "internal_api_key": "",
+        "enabled": false,
+        "specs": {
+          "cpu_cores": 4,
+          "ram_gb": 16,
+          "gpu_name": "GTX 970",
+          "vram_gb": 3.5,
+          "compute_tier": 2
+        }
+      },
+      {
+        "id": "node-RPI3B+",
+        "name": "Hallon",
+        "protocol": "ollama",
+        "base_url": "http://127.0.0.1:11434",
+        "internal_api_key": "",
+        "enabled": false,
+        "specs": {
+          "cpu_cores": 4,
+          "ram_gb": 1,
+          "gpu_name": "",
+          "vram_gb": 0,
+          "compute_tier": 1
+        }
+      }
+    ]
+  },
+  "telemetry": {
+    "enabled": true,
+    "listen": {
+      "host": "0.0.0.0",
+      "port": 9100
+    },
+    "auth": {
+      "key_prefix": "TM-",
+      "key_hex_length": 32,
+      "api_keys": [
+        "TM-a1b2c3d4e5f60718293a4b5c6d7e8f90"
+      ]
+    },
+    "transmitter": {
+      "node_id": "node-llama.cpp-1",
+      "router_ingest_url": "http://127.0.0.1:9100/v1/telemetry",
+      "poll_interval_ms": 100,
+      "collect_cpu_temp": true,
+      "collect_gpu_temp": true,
+      "collect_cpu_load": true,
+      "collect_gpu_load": true,
+      "collect_loaded_models": true,
+      "collect_data_flow_bps": true
+    }
+  },
+  "web_ui": {
+    "enabled": true,
+    "listen": {
+      "host": "0.0.0.0",
+      "port": 8081,
+      "base_path": "/ui"
+    },
+    "backend": {
+      "runtime": "python",
+      "read_api_key_from_config": true,
+      "allow_config_editing": true
+    },
+    "features": {
+      "show_servers": true,
+      "show_models": true,
+      "show_temperatures": true,
+      "show_cpu_gpu_load": true,
+      "show_per_server_data_flow": true,
+      "show_outgoing_client_data_flow": true,
+      "enable_model_chat": true
+    },
+    "refresh_interval_ms": 1500,
+    "access_password": "",
+    "ssh": {
+      "enabled": true,
+      "default_user": "",
+      "extra_hosts": []
+    }
+  }
+}
