@@ -9,6 +9,8 @@
 *.log
 *.log.*
 *.sig
+*.bat
+*.sh
 
 pkg/
 src/
